@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Sided Reality</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-hearts"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">One-Sided Reality</h1>
+            <p class="subtitle">Sometimes the hardest question is whether they feel the same.</p>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">Question 1 of 3</span>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Question 1 -->
+            <div class="question active" data-question="1">
+                <div class="question-card">
+                    <h2 class="question-text">Do you like her?</h2>
+                    <div class="buttons-container">
+                        <button class="btn btn-yes" data-answer="yes">
+                            Yes ❤️
+                        </button>
+                        <button class="btn btn-no" data-answer="no">
+                            No 💔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question" data-question="2">
+                <div class="question-card">
+                    <h2 class="question-text">Does she like you back?</h2>
+                    <div class="buttons-container">
+                        <button class="btn btn-yes" data-answer="yes">
+                            Yes 😊
+                        </button>
+                        <button class="btn btn-no" data-answer="no">
+                            No 😞
+                        </button>
+                        <button class="btn btn-unknown" data-answer="unknown">
+                            I don't know 🤷
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question" data-question="3">
+                <div class="question-card">
+                    <h2 class="question-text">Are you sure?</h2>
+                    <div class="buttons-container">
+                        <button class="btn btn-yes" data-answer="yes">
+                            Yes.
+                        </button>
+                        <button class="btn btn-not-sure" data-answer="not-really">
+                            Not really.
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result A -->
+            <div class="result" data-result="A">
+                <div class="result-card success">
+                    <div class="typing-container">
+                        <h2 class="result-title typing-text" data-text="GO ON. CONFESS ASAP.">GO ON. CONFESS ASAP.</h2>
+                        <p class="result-subtitle typing-text" data-text="You'll never know unless you try.">You'll never know unless you try.</p>
+                        <p class="result-extra typing-text" data-text="If you're still scared, send me proof that you confessed 😉">If you're still scared, send me proof that you confessed 😉</p>
+                    </div>
+                    <div class="celebration-hearts"></div>
+                </div>
+                <button class="restart-btn" onclick="restartSurvey()">Start Over 💔</button>
+            </div>
+
+            <!-- Result B -->
+            <div class="result" data-result="B">
+                <div class="result-card heartbreak">
+                    <div class="typing-container">
+                        <h2 class="result-title typing-text" data-text="Nothing we can do...">Nothing we can do...</h2>
+                        <p class="result-subtitle typing-text" data-text="Some stories are beautiful because they remain unfinished.">Some stories are beautiful because they remain unfinished.</p>
+                    </div>
+                    <div class="falling-petals"></div>
+                </div>
+                <button class="restart-btn" onclick="restartSurvey()">Try Again 💔</button>
+            </div>
+
+            <!-- No Story Message -->
+            <div class="no-story">
+                <div class="no-story-card">
+                    <h2>Then maybe this story was never yours to begin with.</h2>
+                    <button class="restart-btn" onclick="restartSurvey()">Restart 💔</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="music-container">
+                <div class="music-label">Our Song 🎵</div>
+                <div class="player-controls">
+                    <button class="play-btn" id="playBtn">
+                        <span class="play-icon">▶</span>
+                        <span class="pause-icon">⏸</span>
+                    </button>
+                    <div class="progress-container-music">
+                        <span class="current-time" id="currentTime">0:00</span>
+                        <div class="progress-bar-music">
+                            <div class="progress-fill-music" id="progressFillMusic"></div>
+                        </div>
+                        <span class="duration" id="duration">0:00</span>
+                    </div>
+                </div>
+                <audio id="audioPlayer" preload="metadata" src="assets/song.mp3"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
